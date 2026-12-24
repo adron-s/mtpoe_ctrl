@@ -9,6 +9,7 @@
 #include <linux/types.h>
 #include <linux/spi/spidev.h>
 #include <errno.h>
+#include "mk_com.h"
 
 /* экспорт ф-й и переменных из mtpoe_ctrl.c */
 void die(int code);
@@ -176,7 +177,8 @@ uint8_t *spidev_query(int fd, uint8_t cmd, uint8_t arg1, uint8_t arg2){
 		//проверим rx_crc(p указывает на байт с номером команды)
 		rx_crc = dallas_crc8((void*)(p++), 3);
 		//rx_crc вопторяется два раза!(p указыет на байт полезных данных)
-		if(rx_crc != p[2] || rx_crc != p[3]){
+		//for POE_CMD_ON_OFF the last reply byte is the inverted request CRC echo
+		if(rx_crc != p[2] || p[3] != (uint8_t)(cmd == POE_CMD_ON_OFF ? ~rx[4] : rx_crc)){
 			if(a < max_retry_count) continue; //try to retry
 			die_and_mess(-101, "Rx CRC error!: 0x%x vs 0x%x, 0x%x", rx_crc, p[2], p[3]);
 		}
