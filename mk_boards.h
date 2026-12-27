@@ -36,6 +36,12 @@ const struct poe_board poe_boards[ ] = {
 		.spidev = "/dev/spidev2.0",
 		.ports_num = 8,
 		.port_state_map = {0x8, 0x7, 0x6, 0x5, 0x4, 0x3, 0x2, 0x1}
+	}, { /* RouterBOARD 750UP r2 (hEX PoE lite) */
+		.name = "mikrotik,routerboard-750up-r2",
+		.proto_ver = 2,
+		.spidev = "/dev/spidev0.2",
+		.ports_num = 4,
+		.port_state_map = {0xc, 0xb, 0xa, 0xd}
 	}
 };//----------------------------------------------------------------------------------
 
